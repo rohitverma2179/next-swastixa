@@ -2,30 +2,30 @@
 
 import dynamic from 'next/dynamic';
 import React, { lazy, Suspense, useEffect } from 'react';
-import { useNavigate } from "@/lib/router";
 import { reelsData } from '../data/reelsData';
 const Smmbutton = dynamic(() => import('../components/work/Smmbutton'));
 
 const ReelsGrid = lazy(() => import('../components/work/ReelsGrid'));
 
 const Reels = () => {
-    const navigate = useNavigate();
-
     useEffect(() => {
-        const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
-        if (!isSafari) return undefined;
-
-        // Open the media connection early so Safari does not wait until the
-        // first reel enters the viewport before starting its TLS handshake.
-        const videoHost = new URL(reelsData[0]?.video || '', window.location.href).origin;
-        if (videoHost === window.location.origin) return undefined;
+        // Preconnect to CDN domain early for instant video streaming across all browsers (Safari, iOS, Chrome)
+        const videoHost = 'https://cdn.swastixa.com';
 
         const preconnect = document.createElement('link');
         preconnect.rel = 'preconnect';
         preconnect.href = videoHost;
         document.head.appendChild(preconnect);
 
-        return () => preconnect.remove();
+        const dnsPrefetch = document.createElement('link');
+        dnsPrefetch.rel = 'dns-prefetch';
+        dnsPrefetch.href = videoHost;
+        document.head.appendChild(dnsPrefetch);
+
+        return () => {
+            preconnect.remove();
+            dnsPrefetch.remove();
+        };
     }, []);
 
     return (
