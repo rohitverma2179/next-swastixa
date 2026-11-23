@@ -3,20 +3,21 @@
 import React, { memo, useRef, useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 
-const ReelItem = memo(({ item, index, isActive, onActive }: any) => {
+const ReelItem = memo(({ item, index, activeId, onVisible }: any) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [videoElement, setVideoElement] = useState<HTMLVideoElement | null>(null);
   const [isHovered, setIsHovered] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isManualPlaying, setIsManualPlaying] = useState(false);
   const [isAudioMuted, setIsAudioMuted] = useState(true);
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [hasError, setHasError] = useState(false);
-  const [isInViewport, setIsInViewport] = useState(false);
-  // Pre-enable loading for first 4 reels so top row is ready instantly
-  const [shouldLoad, setShouldLoad] = useState(() => index < 4);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  // Pre-enable video tag mounting for first 6 reels so top rows are immediately loaded
+  const [shouldLoad, setShouldLoad] = useState(() => index < 6);
   const [isMobile, setIsMobile] = useState(false);
 
+  const posterSrc = item.poster || `/posters/${item.id}.webp`;
+  const videoSrc = `${item.video}#t=0.001`;
+
+  // Detect mobile & touch devices
   useEffect(() => {
     const checkMobile = () => {
       setIsMobile(
@@ -29,7 +30,7 @@ const ReelItem = memo(({ item, index, isActive, onActive }: any) => {
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
-  // Standard IntersectionObserver to ensure progressive loading across all browsers
+  // Progressive loading observer for video elements as user scrolls
   useEffect(() => {
     if (shouldLoad) return undefined;
     const node = containerRef.current;
@@ -45,44 +46,59 @@ const ReelItem = memo(({ item, index, isActive, onActive }: any) => {
           observer.disconnect();
         }
       },
-      { rootMargin: "400px 0px" },
+      { rootMargin: "600px 0px" },
     );
 
     observer.observe(node);
     return () => observer.disconnect();
   }, [shouldLoad]);
 
-  // Mark video as loaded and ready to display
-  const markLoaded = useCallback(() => {
-    setIsLoaded(true);
-    setHasError(false);
-  }, []);
+  // Mobile viewport visibility observer: automatically marks in-view reel as active
+  useEffect(() => {
+    if (!isMobile) return undefined;
+    const node = containerRef.current;
+    if (!node || !("IntersectionObserver" in window)) return undefined;
 
-  // Ref callback to ensure proper playsinline & muted attributes for Safari/iOS
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          onVisible(item.id);
+        }
+      },
+      {
+        rootMargin: "-20% 0px -20% 0px",
+        threshold: 0.15,
+      },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [isMobile, item.id, onVisible]);
+
+  const isActive = activeId === item.id;
+
+  // Ref callback to setup Safari & WebKit inline video properties
   const setVideoRef = useCallback(
     (el: HTMLVideoElement | null) => {
       videoRef.current = el;
-      setVideoElement(el);
       if (el) {
-        el.muted = isMobile ? isAudioMuted : !isPlaying && !isHovered;
+        el.muted = isMobile ? isAudioMuted : !isHovered && !isManualPlaying;
         el.defaultMuted = true;
         el.playsInline = true;
         el.setAttribute("muted", "");
         el.setAttribute("playsinline", "");
         el.setAttribute("webkit-playsinline", "");
 
-        // Direct src assignment guarantees Safari triggers resource loading
         if (!el.src && item.video) {
-          el.src = item.video;
+          el.src = videoSrc;
         }
 
-        // If metadata is already cached or parsed
-        if (el.readyState >= 1) {
-          markLoaded();
-        }
+        try {
+          if (el.currentTime === 0) el.currentTime = 0.001;
+        } catch (_) {}
       }
     },
-    [isMobile, isAudioMuted, isPlaying, isHovered, item.video, markLoaded],
+    [isMobile, isAudioMuted, isHovered, isManualPlaying, item.video, videoSrc],
   );
 
   // Playback orchestration
@@ -97,7 +113,6 @@ const ReelItem = memo(({ item, index, isActive, onActive }: any) => {
         const playPromise = video.play();
         if (playPromise !== undefined) {
           playPromise.catch(() => {
-            // If browser blocks unmuted playback, fall back to muted
             if (!video.muted) {
               video.muted = true;
               setIsAudioMuted(true);
@@ -111,8 +126,8 @@ const ReelItem = memo(({ item, index, isActive, onActive }: any) => {
         }
       }
     } else {
-      // Desktop: User requested to preserve Chrome behavior (play on hover or click)
-      if (isHovered || isPlaying) {
+      // Desktop: play on hover or click
+      if (isHovered || isManualPlaying) {
         video.muted = false;
         const playPromise = video.play();
         if (playPromise !== undefined) {
@@ -125,15 +140,15 @@ const ReelItem = memo(({ item, index, isActive, onActive }: any) => {
         if (!video.paused) {
           video.pause();
         }
-        video.currentTime = 0;
+        video.currentTime = 0.001;
       }
     }
-  }, [videoElement, shouldLoad, isMobile, isActive, isHovered, isPlaying, isAudioMuted]);
+  }, [shouldLoad, isMobile, isActive, isHovered, isManualPlaying, isAudioMuted]);
 
-  // Click handler
+  // Click / tap handler
   const handleCardClick = () => {
     if (isMobile) {
-      // Mobile: Tap toggles audio (Instagram style) with direct user gesture
+      // Mobile: Tap toggles audio (Instagram style) with user gesture
       const video = videoRef.current;
       if (video) {
         const nextMuted = !isAudioMuted;
@@ -145,7 +160,7 @@ const ReelItem = memo(({ item, index, isActive, onActive }: any) => {
       }
     } else {
       // Desktop: Click toggles play/pause state
-      setIsPlaying((prev) => !prev);
+      setIsManualPlaying((prev) => !prev);
     }
   };
 
@@ -156,79 +171,63 @@ const ReelItem = memo(({ item, index, isActive, onActive }: any) => {
       data-reel-id={item.id}
       initial={{ opacity: 0, y: isMobile ? 0 : 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false, margin: "150px" }}
-      onViewportEnter={() => {
-        setIsInViewport(true);
-        setShouldLoad(true);
-      }}
-      onViewportLeave={() => setIsInViewport(false)}
-      transition={{ duration: 0.5, delay: (index % 5) * 0.05 }}
+      viewport={{ once: true, margin: "150px" }}
+      transition={{ duration: 0.4, delay: (index % 4) * 0.05 }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => {
         setIsHovered(false);
-        if (!isMobile) setIsPlaying(false);
+        if (!isMobile) setIsManualPlaying(false);
       }}
       onClick={handleCardClick}
       className="relative aspect-9/16 rounded-2xl overflow-hidden bg-neutral-900 group cursor-pointer border border-white/10"
     >
+      {/* 1. Instant Crisp Poster Thumbnail (Visible immediately on 0ms load across all browsers) */}
+      <img
+        src={posterSrc}
+        alt={item.title || "Reel preview"}
+        loading={index < 8 ? "eager" : "lazy"}
+        decoding="async"
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 pointer-events-none ${
+          isVideoPlaying ? "opacity-0" : "opacity-100"
+        }`}
+      />
+
+      {/* 2. Video Element with media fragment #t=0.001 and native poster */}
       {shouldLoad && (
         <video
           ref={setVideoRef}
-          src={item.video}
-          poster={item.poster || undefined}
+          src={videoSrc}
+          poster={posterSrc}
           loop
           muted
           playsInline
           preload="metadata"
-          onLoadedMetadata={markLoaded}
-          onLoadedData={markLoaded}
-          onCanPlay={markLoaded}
-          onPlaying={markLoaded}
-          onError={() => {
-            if (videoRef.current?.error) {
-              console.error(
-                "Reel video failed to load:",
-                item.video,
-                videoRef.current.error,
-              );
-              setIsLoaded(false);
-              setHasError(true);
-            }
-          }}
-          className={`w-full h-full object-cover transition-opacity duration-500 md:group-hover:scale-102 ${
-            isLoaded ? "opacity-100" : "opacity-0"
+          onPlaying={() => setIsVideoPlaying(true)}
+          onPause={() => setIsVideoPlaying(false)}
+          onEnded={() => setIsVideoPlaying(false)}
+          className={`w-full h-full object-cover transition-transform duration-700 md:group-hover:scale-102 ${
+            isVideoPlaying ? "opacity-100" : "opacity-95"
           }`}
         >
-          <source src={item.video} type="video/mp4" />
+          <source src={videoSrc} type="video/mp4" />
         </video>
       )}
 
-      {!isLoaded && !hasError && (
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin" />
-        </div>
-      )}
-
-      {hasError && (
-        <div className="absolute inset-0 flex items-center justify-center text-white/50 text-xs px-3 text-center pointer-events-none">
-          Video unavailable
-        </div>
-      )}
-
+      {/* Gradient Overlay for styling */}
       <div className="absolute inset-0 bg-linear-to-t via-transparent to-transparent opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 pointer-events-none"></div>
 
-      {/* Play Icon Overlay for Desktop */}
-      {!isMobile && !isHovered && !isPlaying && isLoaded && (
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center">
+      {/* Play Icon Overlay for Desktop (visible when idle/not playing) */}
+      {!isMobile && !isHovered && !isManualPlaying && (
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-300">
+          <div className="w-12 h-12 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center border border-white/20">
             <div className="w-0 h-0 border-t-8 border-t-transparent border-l-12 border-l-white border-b-8 border-b-transparent ml-1" />
           </div>
         </div>
       )}
 
-      {/* Sound Indicator for Mobile (Instagram style) */}
-      {isMobile && isLoaded && (
-        <div className="absolute bottom-4 right-4 w-8 h-8 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center pointer-events-none z-10 transition-opacity duration-300">
+      {/* Sound Indicator for Mobile (Instagram style: Muted vs Audio On) */}
+      {isMobile && (
+        <div className="absolute bottom-4 right-4 w-9 h-9 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center pointer-events-none z-10 transition-opacity duration-300 border border-white/10">
           {!isAudioMuted ? (
             <svg
               className="w-4 h-4 text-white"
@@ -284,9 +283,10 @@ const shuffleArray = (array: any[]) => {
 
 const ReelsGrid = ({ reels }: any) => {
   const [shuffledReels, setShuffledReels] = useState(() => shuffleArray(reels));
-  const [activeReelId, setActiveReelId] = useState<number | string | null>(null);
+  const [activeReelId, setActiveReelId] = useState<number | string | null>(
+    () => reels[0]?.id || null,
+  );
   const containerRef = useRef<HTMLElement | null>(null);
-  const [isMobile, setIsMobile] = useState(false);
   const isFirstMount = useRef(true);
 
   useEffect(() => {
@@ -297,63 +297,9 @@ const ReelsGrid = ({ reels }: any) => {
     setShuffledReels(shuffleArray(reels));
   }, [reels]);
 
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(
-        window.innerWidth < 768 ||
-          ("ontouchstart" in window && window.innerWidth < 1024),
-      );
-    };
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
+  const handleReelVisible = useCallback((id: number | string) => {
+    setActiveReelId(id);
   }, []);
-
-  useEffect(() => {
-    if (!isMobile) {
-      setActiveReelId(null);
-      return undefined;
-    }
-
-    const handleScroll = () => {
-      if (!containerRef.current) return;
-      const elements =
-        containerRef.current.querySelectorAll("[data-reel-item]");
-      let closestId: string | null = null;
-      let minDistance = Infinity;
-      const centerY = window.innerHeight / 2;
-
-      elements.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        const elementCenterY = rect.top + rect.height / 2;
-        const distance = Math.abs(elementCenterY - centerY);
-        if (distance < minDistance) {
-          minDistance = distance;
-          closestId = el.getAttribute("data-reel-id");
-        }
-      });
-
-      if (closestId) {
-        const matched = shuffledReels.find(
-          (r: any) => String(r.id) === String(closestId),
-        );
-        if (matched && matched.id !== activeReelId) {
-          setActiveReelId(matched.id);
-        }
-      }
-    };
-
-    // Run once initially
-    handleScroll();
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
-    };
-  }, [shuffledReels, activeReelId, isMobile]);
 
   return (
     <section ref={containerRef} className="w-full bg-black px-4 py-10 md:py-20">
@@ -364,8 +310,8 @@ const ReelsGrid = ({ reels }: any) => {
               key={item.id}
               item={item}
               index={index}
-              isActive={item.id === activeReelId}
-              onActive={setActiveReelId}
+              activeId={activeReelId}
+              onVisible={handleReelVisible}
             />
           ))}
         </div>
