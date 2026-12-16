@@ -43,11 +43,13 @@ export default function Providers({ children }) {
       gsap.ticker.lagSmoothing(0);
 
       lenisInstance = lenis;
+      (window as any).lenis = lenis;
       tickerHandler = updateLenis;
     });
 
     return () => {
       if (lenisInstance) lenisInstance.destroy();
+      delete (window as any).lenis;
       if (tickerHandler) {
         import("gsap").then(({ default: gsap }) => {
           gsap.ticker.remove(tickerHandler);

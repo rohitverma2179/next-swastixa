@@ -11,7 +11,7 @@ interface HeaderDrawerProps {
   setIsWorkOpen: (val: boolean) => void;
   workItems: Array<{ label: string; path: string }>;
   menuItems: string[];
-  handleMenuClick: (item: string) => void;
+  handleMenuClick: (item: string, e?: React.MouseEvent) => void;
   socialLinks: Array<{ icon: React.ReactNode; url: string; name: string }>;
 }
 
@@ -96,7 +96,7 @@ export default function HeaderDrawer({
           >
             <button
               onClick={() => setIsOpen(false)}
-              aria-label="Close navigation sidebar"
+              aria-label="Close navigation sidebar cursor-pointer"
               className="self-end p-1 rounded-lg hover:bg-gray-200 transition bg-white/10"
             >
               <svg
@@ -182,7 +182,7 @@ export default function HeaderDrawer({
                     >
                       <Link
                         to={href}
-                        onClick={() => handleMenuClick(item)}
+                        onClick={(e) => handleMenuClick(item, e)}
                         className="text-inherit no-underline inline-block"
                       >
                         <AnimatedText text={item} />

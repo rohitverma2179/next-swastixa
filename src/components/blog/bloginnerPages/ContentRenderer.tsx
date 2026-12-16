@@ -1,4 +1,4 @@
-import { Link } from "@/lib/router";
+import { renderTextWithLinks } from "@/lib/renderTextWithLinks";
 
 function getYouTubeEmbedUrl(url) {
   if (!url) return null;
@@ -246,56 +246,4 @@ export default function ContentRenderer({ block }) {
     default:
       return null;
   }
-}
-
-
-
-
-
-// import { Link } from "@/lib/router";
-
-function renderTextWithLinks(text) {
-  if (!text) return null;
-
-  // Step 1: split by link pattern
-  const linkRegex = /\{\{link:([^|]+)\|([^}]+)\}\}/g;
-  const parts = text.split(linkRegex);
-
-  return parts.map((part, index) => {
-    // Normal text OR bold handling
-    if (index % 3 === 0) {
-      // Handle **bold** inside normal text
-      return part.split(/(\*\*.*?\*\*)/g).map((p, i) => {
-        if (p.startsWith("**") && p.endsWith("**")) {
-          return (
-            <strong key={`${index}-${i}`} className="font-semibold text-white">
-              {p.replace(/\*\*/g, "")}
-            </strong>
-          );
-        }
-        return <span key={`${index}-${i}`}>{p}</span>;
-      });
-    }
-
-    // Label (ignore, used with slug)
-    if (index % 3 === 1) return null;
-
-    // Slug → Link
-    if (index % 3 === 2) {
-      const label = parts[index - 1];
-      const slug = part;
-
-      return (
-        <Link
-          key={index}
-          to={`/blog/${slug}`}
-          className="text-blue-400 underline underline-offset-2 hover:text-blue-300"
-        >
-          {label}
-        </Link>
-      );
-    }
-
-    return null;
-  });
 }

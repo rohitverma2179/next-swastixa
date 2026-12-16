@@ -2,6 +2,351 @@ export const blogs = [
 
 
   {
+    id: 22,
+    slug: "generative-engine-optimization-geo-india",
+    hero: {
+      metaTitle: "GEO in India: Get Cited in AI Search | Swastixa Digital",
+      description:
+        "Learn how generative engine optimization (GEO) helps Indian brands get cited in AI search and Google AI Overviews. Practical steps from Swastixa Digital.",
+      image: "/images/blogs/generative-engine-optimization-geo-india.webp",
+      mobileImage: "/images/blogs/generative-engine-optimization-geo-india-mobile.webp",
+    },
+    content: [
+      {
+        type: "heading",
+        text: "Generative Engine Optimization (GEO) in India: How to Get Your Brand Cited in AI Search",
+      },
+      {
+        type: "paragraph",
+        text: "A few years ago, a customer in Delhi searching for \"best digital marketing partner\" would scroll through ten blue links. Today, the same person might ask ChatGPT, Perplexity, or Google's AI Overviews and receive one confident, summarised answer, often naming just two or three brands. If your business isn't one of them, you are invisible at the exact moment a buyer is deciding.",
+      },
+      {
+        type: "paragraph",
+        text: "This is the shift that generative engine optimization is built for. In this guide, we explain what GEO is, how it differs from traditional SEO, and the practical steps Indian brands can take to get cited in AI-generated answers.",
+      },
+      {
+        type: "heading",
+        text: "What Is Generative Engine Optimization (GEO)?",
+      },
+      {
+        type: "paragraph",
+        text: "Generative engine optimization is the practice of structuring your content, brand signals, and website so that AI-powered search tools can understand, trust, and cite you in their answers. Instead of only competing for a ranking position, you compete to become part of the answer itself.",
+      },
+      {
+        type: "paragraph",
+        text: "Generative engines include Google AI Overviews, ChatGPT search, Perplexity, Microsoft Copilot, and Gemini. They don't simply list pages. They read multiple sources, synthesise a response, and often attribute information to the sources they trust most.",
+      },
+      {
+        type: "paragraph",
+        text: "You will also hear the term answer engine optimization (AEO). AEO focuses on giving clear, direct answers to specific questions, so they can be lifted into featured snippets, voice results, and AI summaries. GEO builds on AEO and goes further by shaping how AI models perceive your brand overall. In practice, the two work hand in hand, and both fall under the broader umbrella of AI search optimization.",
+      },
+      {
+        type: "heading",
+        text: "Why GEO Matters for Indian Businesses",
+      },
+      {
+        type: "imageRightText",
+        image: "/images/blogs/why-geo-matters-india.webp",
+        alt: "Why GEO Matters for Indian Businesses",
+      },
+      {
+        type: "paragraph",
+        text: "India is one of the world's largest internet markets, and user behaviour is changing quickly. Search is becoming more conversational. People ask full questions, mix English with Hindi, and increasingly use voice and chat interfaces on mobile. Several trends make GEO especially relevant here:",
+      },
+      {
+        type: "boldList",
+        items: [
+          {
+            bold: "Conversational and multilingual queries:",
+            text: "Users ask AI tools complete questions in natural language, and generative engines reward content that answers them plainly.",
+          },
+          {
+            bold: "Zero-click behaviour:",
+            text: "When an AI summary answers the question on the results page, fewer people click through. Being cited inside that summary is how you stay visible.",
+          },
+          {
+            bold: "Trust-driven decisions:",
+            text: "AI answers feel authoritative to users. A brand mentioned there borrows that credibility.",
+          },
+          {
+            bold: "Early-mover advantage:",
+            text: "Many Indian competitors haven't started optimising for AI search yet, so brands that act now can build a lead that is hard to catch.",
+          },
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "This is why demand for GEO services India is growing, particularly among B2B companies, SaaS firms, e-commerce brands, and local service businesses.",
+      },
+      {
+        type: "heading",
+        text: "GEO vs SEO: What Is the Difference?",
+      },
+      {
+        type: "paragraph",
+        text: "A common worry is that GEO replaces SEO. It doesn't. Understanding GEO vs SEO helps you invest in both wisely.",
+      },
+      {
+        type: "table",
+        headers: ["Aspect", "Traditional SEO", "GEO"],
+        rows: [
+          [
+            "Goal",
+            "Rank pages higher in search results",
+            "Get your brand cited inside AI-generated answers",
+          ],
+          [
+            "Core focus",
+            "Keywords, backlinks, technical health",
+            "Entities, clarity, authority, structured and quotable content",
+          ],
+          [
+            "Success metric",
+            "Rankings, organic clicks, traffic",
+            "Citations, brand mentions, share of AI answers, assisted conversions",
+          ],
+          [
+            "Content style",
+            "Optimised for crawlers and keywords",
+            "Optimised for being understood, summarised, and trusted",
+          ],
+          [
+            "Platforms",
+            "Google, Bing",
+            "Google AI Overviews, ChatGPT, Perplexity, Gemini, Copilot",
+          ],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "The important point: strong SEO is the foundation of GEO. AI systems commonly draw on content that is already crawlable, well-structured, and authoritative. If your technical SEO is weak, GEO efforts will struggle. Think of GEO as the next layer on top of a healthy SEO programme, not a replacement for it.",
+      },
+      {
+        type: "heading",
+        text: "How to Get Your Brand Cited in AI Search: 8 Practical Steps",
+      },
+      {
+        type: "subHeading",
+        text: "1. Answer questions directly and early",
+      },
+      {
+        type: "paragraph",
+        text: "Lead each section with a clear, concise answer, then expand with detail. If a heading asks \"What is GEO?\", the very next sentence should define it. Generative engines favour content that is easy to extract and quote.",
+      },
+      {
+        type: "subHeading",
+        text: "2. Build topical authority, not just keyword pages",
+      },
+      {
+        type: "paragraph",
+        text: "AI models prefer sources that demonstrate depth on a subject. Create connected clusters of content that cover a topic from every angle: definitions, comparisons, how-tos, pricing factors, and common mistakes. Link these pieces together logically.",
+      },
+      {
+        type: "subHeading",
+        text: "3. Strengthen your brand as an entity",
+      },
+      {
+        type: "paragraph",
+        text: "AI systems think in entities: people, brands, places, and concepts. Make sure your brand name, services, location, and leadership are described consistently across your website, Google Business Profile, LinkedIn, directories, and press mentions. Inconsistent details weaken trust.",
+      },
+      {
+        type: "subHeading",
+        text: "4. Use structured data and schema markup",
+      },
+      {
+        type: "paragraph",
+        text: "Schema markup such as Organization, LocalBusiness, Service, Article, and FAQPage helps machines interpret your content accurately. It doesn't guarantee a citation, but it removes ambiguity, which makes your content easier to use.",
+      },
+      {
+        type: "subHeading",
+        text: "5. Demonstrate real experience and expertise (E-E-A-T)",
+      },
+      {
+        type: "paragraph",
+        text: "Publish original insights, case studies, first-hand data, and author bios with credentials. Generative engines are designed to avoid unreliable sources, so visible expertise and transparent authorship matter more than ever.",
+      },
+      {
+        type: "subHeading",
+        text: "6. Earn mentions beyond your own website",
+      },
+      {
+        type: "paragraph",
+        text: "AI models learn about brands from across the web. Contribute expert commentary, get featured in credible industry publications, participate in relevant communities, and encourage genuine reviews. Brand mentions on trusted third-party sites strengthen the signals that AI tools rely on.",
+      },
+      {
+        type: "subHeading",
+        text: "7. Keep content fresh, accurate, and well-formatted",
+      },
+      {
+        type: "paragraph",
+        text: "Update important pages regularly, cite reliable sources, and use clear headings, short paragraphs, lists, and tables. Content that is scannable for humans is usually easier for AI to parse as well.",
+      },
+      {
+        type: "subHeading",
+        text: "8. Don't neglect technical foundations",
+      },
+      {
+        type: "paragraph",
+        text: "Ensure fast load times, mobile-friendliness, clean site architecture, proper indexing, and that you aren't accidentally blocking important crawlers. Decide deliberately which AI crawlers you allow, since access affects whether your content can be used.",
+      },
+      {
+        type: "heading",
+        text: "How to Rank in Google AI Overviews",
+      },
+      {
+        type: "paragraph",
+        text: "Many marketers ask specifically how to rank in Google AI Overviews. There is no secret switch, and Google doesn't publish a guaranteed formula. However, content that tends to perform well shares these traits:",
+      },
+      {
+        type: "list",
+        items: [
+          "It already ranks well in traditional search, since AI Overviews typically draw from pages Google considers helpful and reliable.",
+          "It answers the query clearly, using question-based headings and direct definitions.",
+          "It offers unique value, such as original data, expert perspective, or practical examples, rather than rewording what everyone else says.",
+          "It uses structured formatting like lists, steps, and tables that are easy to summarise.",
+          "It comes from a site with strong topical authority and a trustworthy reputation.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Focus on being the most useful, clearest, and most credible source on your topic, and you improve your chances across every AI platform, not just one.",
+      },
+      {
+        type: "heading",
+        text: "How to Measure GEO Success",
+      },
+      {
+        type: "paragraph",
+        text: "GEO measurement is still evolving, so track a mix of signals:",
+      },
+      {
+        type: "boldList",
+        items: [
+          {
+            bold: "AI citations and mentions:",
+            text: "Regularly test relevant prompts in ChatGPT, Perplexity, Gemini, and Google AI Overviews and note whether your brand appears.",
+          },
+          {
+            bold: "Share of voice:",
+            text: "Compare how often you are cited versus competitors for your core topics.",
+          },
+          {
+            bold: "Branded search growth:",
+            text: "More people searching for your brand name after AI exposure is a strong indirect signal.",
+          },
+          {
+            bold: "Referral traffic from AI platforms:",
+            text: "Check analytics for visits from AI tools where available.",
+          },
+          {
+            bold: "Lead quality:",
+            text: "Visitors arriving through AI answers are often further along in their decision and may convert better.",
+          },
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Be cautious of anyone promising guaranteed AI rankings. These systems change constantly, so a credible approach focuses on building lasting authority rather than chasing shortcuts.",
+      },
+      {
+        type: "heading",
+        text: "Why Work With a GEO Agency in Delhi?",
+      },
+      {
+        type: "imageRightText",
+        image: "/images/blogs/why-work-with-geo-agency-delhi.webp",
+        alt: "Why Work With a GEO Agency in Delhi?",
+      },
+      {
+        type: "paragraph",
+        text: "GEO blends technical SEO, content strategy, digital PR, and data analysis, which is a lot for an in-house team to manage alone. A specialised partner brings tested frameworks, tooling, and experience across industries.",
+      },
+      {
+        type: "paragraph",
+        text: "If you are searching for a GEO agency Delhi businesses can rely on, look for a team that:",
+      },
+      {
+        type: "list",
+        items: [
+          "Has a strong SEO foundation rather than treating GEO as a buzzword.",
+          "Understands the Indian market, including local search behaviour and multilingual intent.",
+          "Is transparent about what can and cannot be guaranteed.",
+          "Reports on meaningful metrics such as citations, visibility, and conversions, not just traffic.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "At {{link:Swastixa Digital|https://swastixa.com/}}, we help brands build the search foundation that AI engines trust, combining technical optimisation, authoritative content, and entity-led strategy. You can explore our approach on our {{link:SEO agency services page|https://swastixa.com/services/seo-agency}}, where we outline how we help businesses grow visibility across both traditional and AI-driven search.",
+      },
+      {
+        type: "heading",
+        text: "Final Thoughts",
+      },
+      {
+        type: "paragraph",
+        text: "Search is no longer just about ten blue links. It is about being the answer. Brands that invest in generative engine optimization now will shape how AI describes their industry tomorrow, while those who wait may find their competitors have already become the default recommendation.",
+      },
+      {
+        type: "paragraph",
+        text: "Start with strong SEO fundamentals, create clear and authoritative content, build your brand's presence across the web, and keep measuring. If you want expert help turning your website into a source AI search engines cite, {{link:talk to the team at Swastixa Digital|https://swastixa.com/services/seo-agency}} and let's build your AI search visibility together.",
+      },
+    ],
+    faq: [
+      {
+        question: "1. What is generative engine optimization (GEO)?",
+        answer:
+          "Generative engine optimization is the process of optimising your content and brand presence so AI-powered search tools like Google AI Overviews, ChatGPT, Perplexity, and Gemini can understand, trust, and cite you in their generated answers.",
+      },
+      {
+        question: "2. How is GEO different from SEO?",
+        answer:
+          "SEO aims to rank web pages higher in search results, while GEO aims to get your brand mentioned or cited within AI-generated answers. GEO builds on SEO foundations such as technical health, quality content, and authority, but places more emphasis on clarity, entities, and trusted mentions across the web.",
+      },
+      {
+        question: "3. Is GEO the same as answer engine optimization (AEO)?",
+        answer:
+          "They are closely related but not identical. AEO focuses on structuring content to answer specific questions directly, for featured snippets, voice search, and AI summaries. GEO takes a broader view of how generative AI systems perceive and cite your brand. Most strategies combine both.",
+      },
+      {
+        question: "4. Can I guarantee a ranking in Google AI Overviews?",
+        answer:
+          "No. Nobody outside Google can guarantee inclusion in AI Overviews. You can improve your chances by publishing helpful, accurate, well-structured content from an authoritative site, backed by strong SEO fundamentals.",
+      },
+      {
+        question: "5. Do GEO services in India differ from global GEO services?",
+        answer:
+          "The core principles are the same, but Indian businesses benefit from partners who understand local search behaviour, conversational and multilingual queries, regional competition, and the platforms Indian users prefer.",
+      },
+      {
+        question: "6. How long does GEO take to show results?",
+        answer:
+          "It varies by industry, competition, and your site's current authority. Many brands begin to see early improvements in AI mentions within a few months, while building lasting authority is an ongoing effort. Be wary of promises of instant results.",
+      },
+      {
+        question: "7. Does GEO replace traditional SEO?",
+        answer:
+          "No. SEO remains the foundation, since AI systems often rely on content that is already indexable, trustworthy, and well-ranked. GEO is an additional layer that extends your visibility into AI-driven search.",
+      },
+      {
+        question: "8. How do I check whether my brand is cited in AI search?",
+        answer:
+          "Run a set of relevant, customer-style questions across ChatGPT, Perplexity, Gemini, and Google AI Overviews, and record whether your brand appears and in what context. Repeat this regularly and compare against competitors to track progress.",
+      },
+      {
+        question: "9. Is schema markup necessary for GEO?",
+        answer:
+          "It isn't a guaranteed requirement, but schema markup helps machines interpret your content, brand, and services accurately. It is a worthwhile part of any AI search optimization strategy.",
+      },
+      {
+        question: "10. How can I find a reliable GEO agency in Delhi?",
+        answer:
+          "Look for an agency with proven SEO expertise, transparent reporting, realistic promises, and experience with AI search visibility. You can learn more about Swastixa Digital's approach on our {{link:SEO agency page|https://swastixa.com/services/seo-agency}}.",
+      },
+    ],
+  },
+
+
+  {
     id: 21,
     slug: "how-to-recover-a-hacked-instagram-account",
     hero: {

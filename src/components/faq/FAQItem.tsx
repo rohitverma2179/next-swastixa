@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useId } from "react";
+import { renderTextWithLinks } from "@/lib/renderTextWithLinks";
 
 export default function FAQItem({ question, answer }: { question: string; answer: string }) {
   const [open, setOpen] = useState(false);
@@ -29,7 +30,7 @@ export default function FAQItem({ question, answer }: { question: string; answer
           role="region"
           className="mt-4 text-gray-400 leading-relaxed"
         >
-          <p>{answer}</p>
+          <p>{renderTextWithLinks(answer)}</p>
         </div>
       )}
     </div>

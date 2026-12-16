@@ -1,8 +1,9 @@
 import { seoData } from "@/data/seoData";
 import { blogs } from "@/data/blogs";
+import { stripLinkTokens } from "@/lib/renderTextWithLinks";
 
 export const SITE_URL = "https://swastixa.com";
-export const DEFAULT_IMAGE = "https://cdn.swastixa.com/Swastixa_white.png";
+export const DEFAULT_IMAGE = "https://swastixa.com/swastixa_180X180.png";
 
 const DEFAULT_SEO = {
   title: "Swastixa | Digital Marketing & Web Development Agency",
@@ -23,6 +24,8 @@ export function getPageMetadata(path: string, overrides: SeoOverrides = {}) {
   const url = SITE_URL + (path === "/" ? "/" : path);
   const rawImage = overrides.image || DEFAULT_IMAGE;
   const image = rawImage.startsWith("http") ? rawImage : `${SITE_URL}${rawImage.startsWith("/") ? "" : "/"}${rawImage}`;
+  const isDefaultIcon = image === DEFAULT_IMAGE || image.includes("swastixa_180X180.png");
+
   return {
     title,
     description,
@@ -36,14 +39,14 @@ export function getPageMetadata(path: string, overrides: SeoOverrides = {}) {
       images: [
         {
           url: image,
-          width: 1200,
-          height: 630,
+          width: isDefaultIcon ? 750 : 1200,
+          height: isDefaultIcon ? 750 : 630,
           alt: title,
         },
       ],
     },
     twitter: {
-      card: "summary_large_image",
+      card: isDefaultIcon ? "summary" : "summary_large_image",
       title,
       description,
       images: [image],
@@ -128,7 +131,7 @@ export function getFaqSchema(faqs: { question: string; answer: string }[]) {
       name: f.question,
       acceptedAnswer: {
         "@type": "Answer",
-        text: f.answer,
+        text: stripLinkTokens(f.answer),
       },
     })),
   };

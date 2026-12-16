@@ -75,6 +75,7 @@ export default function ContactSection() {
           "url(/assets/contact/swastixa-contact.webp)",
       }}
     >
+      <span id="contact" className="absolute top-0 pointer-events-none" aria-hidden="true" />
       <div className="absolute"></div>
 
       <div className="relative z-10 w-[95%] md:w-[85%] lg:w-[80%] max-w-6xl">

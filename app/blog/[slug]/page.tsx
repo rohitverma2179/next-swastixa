@@ -24,7 +24,7 @@ export default async function Page({ params }) {
 
   const heroImg = desktopImg
     ? (desktopImg.startsWith("http") ? desktopImg : `https://swastixa.com${desktopImg}`)
-    : "https://cdn.swastixa.com/Swastixa_white.png";
+    : "https://swastixa.com/swastixa_180X180.png";
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -38,7 +38,7 @@ export default async function Page({ params }) {
       name: "Swastixa Digital",
       logo: {
         "@type": "ImageObject",
-        url: "https://cdn.swastixa.com/Swastixa_white.png",
+        url: "https://swastixa.com/swastixa_180X180.png",
       },
     },
     author: {

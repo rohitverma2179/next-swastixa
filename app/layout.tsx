@@ -81,6 +81,7 @@ export const metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico" },
+      { url: "/swastixa_180X180.png", sizes: "180x180", type: "image/png" },
       { url: "/swastixa_32X32.png", sizes: "32x32", type: "image/png" },
       { url: "/swastixa_192X192.png", sizes: "192x192", type: "image/png" },
     ],
@@ -96,19 +97,19 @@ export const metadata = {
     url: "https://swastixa.com",
     images: [
       {
-        url: "https://cdn.swastixa.com/Swastixa_white.png",
-        width: 1200,
-        height: 630,
+        url: "https://swastixa.com/swastixa_180X180.png",
+        width: 750,
+        height: 750,
         alt: "Swastixa Digital",
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Swastixa | Digital Marketing & Web Development Agency",
     description:
       "Swastixa Digital is a premier creative & digital marketing agency in India delivering 360° branding, web development, video production, and SEO solutions.",
-    images: ["https://cdn.swastixa.com/Swastixa_white.png"],
+    images: ["https://swastixa.com/swastixa_180X180.png"],
   },
 };
 
@@ -131,8 +132,8 @@ const organizationSchema = {
   name: "Swastixa Digital",
   legalName: "Swastixa Services LLP",
   url: "https://swastixa.com",
-  logo: "https://cdn.swastixa.com/Swastixa_white.png",
-  image: "https://cdn.swastixa.com/Swastixa_white.png",
+  logo: "https://swastixa.com/swastixa_180X180.png",
+  image: "https://swastixa.com/swastixa_180X180.png",
   sameAs: [
     "https://www.instagram.com/swastixadigital",
     "https://www.linkedin.com/company/swastixa/",
